@@ -110,7 +110,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   value: _saveDetails,
                   onChanged: (val) => setState(() => _saveDetails = val!),
                   activeColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
                 Text(
                   'Save card details for future payments',
@@ -188,7 +190,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
               ),
               child: Image.asset(
                 iconPath,
-                errorBuilder: (context, error, stackTrace) => const Icon(Icons.credit_card),
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.credit_card),
               ),
             ),
             const SizedBox(width: 15),
@@ -206,7 +209,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
+                      color: isDark
+                          ? Colors.grey.shade400
+                          : Colors.grey.shade600,
                       fontSize: 12,
                     ),
                   ),
@@ -249,18 +254,29 @@ class _PaymentScreenState extends State<PaymentScreen> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Total price', style: TextStyle(fontSize: 12, color: Colors.grey)),
+            const Text(
+              'Total price',
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
             RichText(
               text: TextSpan(
                 style: const TextStyle(fontFamily: 'Poppins'),
                 children: [
                   const TextSpan(
                     text: '\$ ',
-                    style: TextStyle(color: AppColors.primary, fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   TextSpan(
                     text: finalTotal.toStringAsFixed(2),
-                    style: const TextStyle(color: AppColors.textMain, fontSize: 24, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: AppColors.textMain,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
@@ -276,6 +292,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 showDialog(
                   context: context,
                   barrierDismissible: false,
+                  barrierColor: Colors.white.withOpacity(0.9),
                   builder: (context) => const SuccessDialog(),
                 );
               },
